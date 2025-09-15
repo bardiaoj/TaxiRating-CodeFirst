@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="55664ac276cb448d81a2819417ba8d87" Name="Diagram1" ZoomLevel="81">
+        <EntityTypeShape EntityType="RecruitingModel.BmiLevels" Width="1.5" PointX="5.75" PointY="6.75" />
+        <EntityTypeShape EntityType="RecruitingModel.Degrees" Width="1.5" PointX="0.75" PointY="26.375" />
+        <EntityTypeShape EntityType="RecruitingModel.EnglishMastery" Width="1.5" PointX="0.75" PointY="23.5" />
+        <EntityTypeShape EntityType="RecruitingModel.EvaluatedIndexes" Width="1.5" PointX="8" PointY="2.625" />
+        <EntityTypeShape EntityType="RecruitingModel.EvaluatedIndexFurmulas" Width="1.5" PointX="10.25" PointY="4.375" />
+        <EntityTypeShape EntityType="RecruitingModel.EvaluatedIndexItems" Width="1.5" PointX="10.25" PointY="1.125" />
+        <EntityTypeShape EntityType="RecruitingModel.Genders" Width="1.5" PointX="0.75" PointY="7.75" />
+        <EntityTypeShape EntityType="RecruitingModel.IndexTypes" Width="1.5" PointX="5.75" PointY="3.125" />
+        <EntityTypeShape EntityType="RecruitingModel.LicenceTypes" Width="1.5" PointX="0.75" PointY="20.625" />
+        <EntityTypeShape EntityType="RecruitingModel.MaritalStatuses" Width="1.5" PointX="0.75" PointY="14.75" />
+        <EntityTypeShape EntityType="RecruitingModel.Mastery" Width="1.5" PointX="7.75" PointY="8.75" />
+        <EntityTypeShape EntityType="RecruitingModel.MilitaryStatuses" Width="1.5" PointX="0.75" PointY="11.875" />
+        <EntityTypeShape EntityType="RecruitingModel.OveralScoreTypes" Width="1.5" PointX="9.75" PointY="8.75" />
+        <EntityTypeShape EntityType="RecruitingModel.QualityLevel" Width="1.5" PointX="5.75" PointY="11.75" />
+        <EntityTypeShape EntityType="RecruitingModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="11.75" />
+        <EntityTypeShape EntityType="RecruitingModel.Users" Width="1.5" PointX="11.75" PointY="8.75" />
+        <EntityTypeShape EntityType="RecruitingModel.Years" Width="1.5" PointX="0.75" PointY="17.625" />
+        <EntityTypeShape EntityType="RecruitingModel.BardiaTesti" Width="1.5" PointX="9.75" PointY="11.75" />
+        <AssociationConnector Association="RecruitingModel.FK_EvaluatedIndexes_IndexTypes" />
+        <AssociationConnector Association="RecruitingModel.FK_EvaluatedIndexFurmulas_EvaluatedIndexes" />
+        <AssociationConnector Association="RecruitingModel.FK_EvaluatedIndexItems_EvaluatedIndexes" />
+        <EntityTypeShape EntityType="RecruitingModel.Drivers" Width="1.5" PointX="12" PointY="11.25" />
+        <AssociationConnector Association="RecruitingModel.FK_Drivers_Degrees" />
+        <AssociationConnector Association="RecruitingModel.FK_Drivers_Genders" />
+        <AssociationConnector Association="RecruitingModel.FK_Drivers_LicenceTypes" />
+        <AssociationConnector Association="RecruitingModel.FK_Drivers_MaritalStatuses" />
+        <AssociationConnector Association="RecruitingModel.FK_Drivers_Mastery" />
+        <AssociationConnector Association="RecruitingModel.FK_Drivers_MilitaryStatuses" />
+        <AssociationConnector Association="RecruitingModel.FK_Drivers_Years" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
