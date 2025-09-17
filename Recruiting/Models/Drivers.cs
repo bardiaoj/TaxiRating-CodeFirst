@@ -11,9 +11,11 @@ namespace Recruiting.Models
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.ComponentModel.DataAnnotations;
+
     public partial class Drivers
     {
+        [Key]
         public int Id { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
@@ -91,6 +93,5 @@ namespace Recruiting.Models
         public virtual MaritalStatuses MaritalStatuses { get; set; }
         public virtual Mastery Mastery { get; set; }
         public virtual MilitaryStatuses MilitaryStatuses { get; set; }
-        public virtual Years Years { get; set; }
     }
 }

@@ -8,9 +8,9 @@ namespace Recruiting.Utility
 {
     public class LookupService
     {
-        private readonly RecruitingEntities1 _context;
+        private readonly RecModel _context;
 
-        public LookupService(RecruitingEntities1 context)
+        public LookupService(RecModel context)
         {
             _context = context;
         }

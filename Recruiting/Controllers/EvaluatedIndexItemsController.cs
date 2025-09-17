@@ -12,7 +12,7 @@ namespace Recruiting.Controllers
 {
     public class EvaluatedIndexItemsController : Controller
     {
-        private RecruitingEntities1 db = new RecruitingEntities1();
+        private RecModel db = new RecModel();
 
         // GET: EvaluatedIndexItems
         public ActionResult Index()

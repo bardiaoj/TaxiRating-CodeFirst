@@ -11,7 +11,8 @@ namespace Recruiting.Models
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.ComponentModel.DataAnnotations;
+
     public partial class EvaluatedIndexes
     {
         public EvaluatedIndexes()
@@ -19,7 +20,8 @@ namespace Recruiting.Models
             this.EvaluatedIndexFurmulas = new HashSet<EvaluatedIndexFurmulas>();
             this.EvaluatedIndexItems = new HashSet<EvaluatedIndexItems>();
         }
-    
+        [Key]
+
         public int Id { get; set; }
         public string EvaluatedIndex { get; set; }
         public Nullable<bool> IsActive { get; set; }

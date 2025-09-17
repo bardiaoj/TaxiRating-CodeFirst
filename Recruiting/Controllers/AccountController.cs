@@ -13,7 +13,7 @@ namespace Recruiting.Controllers
 
     public class AccountController : Controller
     {
-        private RecruitingEntities1 db = new RecruitingEntities1();
+        private RecModel db = new RecModel();
         [AllowAnonymous]
         public ActionResult Login(string returnUrl)
         {

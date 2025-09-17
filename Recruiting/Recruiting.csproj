@@ -205,83 +205,39 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Models\BardiaTesti.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
+    <Compile Include="Migrations\202509170827528_InitialCreate.cs" />
+    <Compile Include="Migrations\202509170827528_InitialCreate.Designer.cs">
+      <DependentUpon>202509170827528_InitialCreate.cs</DependentUpon>
     </Compile>
-    <Compile Include="Models\BmiLevels.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
+    <Compile Include="Migrations\202509171022401_Rebuild.cs" />
+    <Compile Include="Migrations\202509171022401_Rebuild.Designer.cs">
+      <DependentUpon>202509171022401_Rebuild.cs</DependentUpon>
     </Compile>
-    <Compile Include="Models\Degrees.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Drivers.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\EnglishMastery.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\EvaluatedIndexes.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\EvaluatedIndexFurmulas.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\EvaluatedIndexItems.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Genders.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\IndexTypes.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\LicenceTypes.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\MaritalStatuses.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Mastery.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\MilitaryStatuses.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\MyModel.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>MyModel.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\MyModel.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\MyModel.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>MyModel.edmx</DependentUpon>
-    </Compile>
-    <Compile Include="Models\OveralScoreTypes.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\QualityLevel.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\sysdiagrams.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Users.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Models\BardiaTesti.cs" />
+    <Compile Include="Models\BmiLevels.cs" />
+    <Compile Include="Models\C__MigrationHistory.cs" />
+    <Compile Include="Models\Degrees.cs" />
+    <Compile Include="Models\Drivers.cs" />
+    <Compile Include="Models\EnglishMastery.cs" />
+    <Compile Include="Models\EvaluatedIndexes.cs" />
+    <Compile Include="Models\EvaluatedIndexFurmulas.cs" />
+    <Compile Include="Models\EvaluatedIndexItems.cs" />
+    <Compile Include="Models\Genders.cs" />
+    <Compile Include="Models\IndexTypes.cs" />
+    <Compile Include="Models\LicenceTypes.cs" />
+    <Compile Include="Models\MaritalStatuses.cs" />
+    <Compile Include="Models\Mastery.cs" />
+    <Compile Include="Models\MilitaryStatuses.cs" />
+    <Compile Include="Models\OveralScoreTypes.cs" />
+    <Compile Include="Models\QualityLevel.cs" />
+    <Compile Include="Models\RecModel.cs" />
+    <Compile Include="Models\Users.cs" />
     <Compile Include="Models\ViewModels\CompositeScoringViewModel.cs" />
     <Compile Include="Models\ViewModels\LoginViewModel.cs" />
     <Compile Include="Models\ViewModels\ScoreGroupVm.cs" />
     <Compile Include="Models\ViewModels\ScoringViewModel.cs" />
     <Compile Include="Models\ViewModels\SearchViewModel.cs" />
-    <Compile Include="Models\Years.cs">
-      <DependentUpon>MyModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utility\ConvertJsonToViewModels.cs" />
     <Compile Include="Utility\LookupService.cs" />
@@ -2394,29 +2350,12 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
-    <Content Include="Models\MyModel.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>MyModel.Context.cs</LastGenOutput>
-      <DependentUpon>MyModel.edmx</DependentUpon>
-    </Content>
-    <Content Include="Models\MyModel.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>MyModel.edmx</DependentUpon>
-      <LastGenOutput>MyModel.cs</LastGenOutput>
-    </Content>
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
     <Content Include="Scripts\bootstrap.esm.min.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
-    <EntityDeploy Include="Models\MyModel.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>MyModel.Designer.cs</LastGenOutput>
-    </EntityDeploy>
-    <Content Include="Models\MyModel.edmx.diagram">
-      <DependentUpon>MyModel.edmx</DependentUpon>
-    </Content>
     <Content Include="assets\plugins\global\fonts\%40fortawesome\fa-brands-400.eot" />
     <Content Include="assets\plugins\global\fonts\%40fortawesome\fa-brands-400.ttf" />
     <Content Include="assets\plugins\global\fonts\%40fortawesome\fa-brands-400.woff" />
@@ -2469,34 +2408,6 @@
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
-    <Content Include="Views\Account\Login.cshtml" />
-    <Content Include="Views\EvaluatedIndexItems\Create.cshtml" />
-    <Content Include="Views\EvaluatedIndexItems\Delete.cshtml" />
-    <Content Include="Views\EvaluatedIndexItems\Details.cshtml" />
-    <Content Include="Views\EvaluatedIndexItems\Edit.cshtml" />
-    <Content Include="Views\EvaluatedIndexItems\Index.cshtml" />
-    <Content Include="Views\Reports\BarCharts.cshtml" />
-    <Content Include="Views\Reports\Index.cshtml" />
-    <Content Include="Views\Reports\Index2.cshtml" />
-    <Content Include="Views\Reports\Index3.cshtml" />
-    <Content Include="Views\Reports\_BarCharts.cshtml" />
-    <Content Include="Views\Reports\_Index.cshtml" />
-    <Content Include="Views\Shared\Error.cshtml" />
-    <Content Include="Views\Shared\_Layout.cshtml" />
-    <Content Include="Views\Web.config" />
-    <Content Include="Views\_ViewStart.cshtml" />
-    <Content Include="Views\Home\About.cshtml" />
-    <Content Include="Views\Home\Contact.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="Views\Home\Search.cshtml" />
-    <Content Include="Views\Home\SearchResult.cshtml" />
-    <Content Include="Views\Scoring\Create - Copy.cshtml" />
-    <Content Include="Views\Scoring\Create.cshtml" />
-    <Content Include="Views\Scoring\FinalResult.cshtml" />
-    <Content Include="Views\Scoring\Index - Copy %282%29.cshtml" />
-    <Content Include="Views\Scoring\Index - Copy.cshtml" />
-    <Content Include="Views\Scoring\Index.cshtml" />
-    <Content Include="Views\Scoring\SearchResult.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2531,6 +2442,14 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\202509170827528_InitialCreate.resx">
+      <DependentUpon>202509170827528_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509171022401_Rebuild.resx">
+      <DependentUpon>202509171022401_Rebuild.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

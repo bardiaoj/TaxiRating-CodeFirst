@@ -11,9 +11,12 @@ namespace Recruiting.Models
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.ComponentModel.DataAnnotations;
+
     public partial class EvaluatedIndexFurmulas
     {
+        [Key]
+
         public int Id { get; set; }
         public Nullable<decimal> MinVal { get; set; }
         public Nullable<decimal> MaxVal { get; set; }

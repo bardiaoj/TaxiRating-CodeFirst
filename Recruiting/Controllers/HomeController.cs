@@ -20,7 +20,7 @@ namespace Recruiting.Controllers
     [Authorize]
     public class HomeController : Controller
     {
-        private RecruitingEntities1 db = new RecruitingEntities1();
+        private RecModel db = new RecModel();
         public async Task<ActionResult> Index(string NatCode)        
         {
             if (ModelState.IsValid)

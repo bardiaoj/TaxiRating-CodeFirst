@@ -8,7 +8,7 @@ using System.Web.Mvc;
 
 public class ReportsController : Controller
 {
-    private RecruitingEntities1 db = new RecruitingEntities1();
+    private RecModel db = new RecModel();
 
     //public ActionResult Index()
     //{

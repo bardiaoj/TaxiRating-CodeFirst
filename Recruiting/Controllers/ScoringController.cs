@@ -18,7 +18,7 @@ namespace Recruiting.Controllers
 {
     public class ScoringController : Controller
     {
-        private RecruitingEntities1 db = new RecruitingEntities1();
+        private RecModel db = new RecModel();
 
         public ActionResult ManualEntry()
         {
@@ -235,7 +235,7 @@ namespace Recruiting.Controllers
         {
             try
             {
-                using (var context = new RecruitingEntities1())
+                using (var context = new RecModel())
                 {
                     var scoreCalculator = new ScoreCalculator(
                         context.EvaluatedIndexFurmulas
@@ -361,7 +361,7 @@ namespace Recruiting.Controllers
             }
         }
 
-        private string GetCaptionByPoint(RecruitingEntities1 context, int indexId, int point)
+        private string GetCaptionByPoint(RecModel context, int indexId, int point)
         {
 
             var formula = context.EvaluatedIndexFurmulas
@@ -379,7 +379,7 @@ namespace Recruiting.Controllers
 
             return item?.FaTitle;
         }
-        private string GetAutoCaption(RecruitingEntities1 context, int indexId, int? value)
+        private string GetAutoCaption(RecModel context, int indexId, int? value)
         {
             if (!value.HasValue) return null;
 
@@ -398,7 +398,7 @@ namespace Recruiting.Controllers
             return rangeItem?.FaTitle;
         }
 
-        private string GetCaption(RecruitingEntities1 context, int indexId, int? selectedVal)
+        private string GetCaption(RecModel context, int indexId, int? selectedVal)
         {
             if (!selectedVal.HasValue) return null;
 

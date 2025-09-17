@@ -11,14 +11,16 @@ namespace Recruiting.Models
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.ComponentModel.DataAnnotations;
+
     public partial class MaritalStatuses
     {
         public MaritalStatuses()
         {
             this.Drivers = new HashSet<Drivers>();
         }
-    
+        [Key]
+
         public int Id { get; set; }
         public string Title { get; set; }
         public string FaTitle { get; set; }
