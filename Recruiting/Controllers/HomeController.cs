@@ -3,6 +3,7 @@ using DocumentFormat.OpenXml.EMMA;
 using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using DocumentFormat.OpenXml.Office2016.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
+using Newtonsoft.Json;
 using Recruiting.Models;
 using Recruiting.Models.ViewModels;
 using System;
@@ -21,87 +22,83 @@ namespace Recruiting.Controllers
     public class HomeController : Controller
     {
         private RecModel db = new RecModel();
-        public async Task<ActionResult> Index(string NatCode)        
+        public async Task<ActionResult> Index(string NatCode, int page = 1, int perPage = 51)
         {
-            if (ModelState.IsValid)
-            {
-                var currentUser = User.Identity?.Name?.ToLower();
-                var isEsfAdmin = currentUser == "esfadmin";
-
-                string apiUrl = isEsfAdmin
-                    ? "https://jobs.one-holding.ir/api/jobapplications/2"
-                    : "https://jobs.one-holding.ir/api/jobapplications/1";
-
-                if (NatCode != null)
-                {
-                    //Online
-                    var client = new HttpClient();
-                    var request = new HttpRequestMessage(HttpMethod.Get, apiUrl);
-                    request.Headers.Add("Authorization", "Bearer smeCiaZacpWifo5hkBd2tuspyDZ5oMmZUjVmKwdVGmMZtzMazNLIW3KeNsVpbkwssqEuBkxtPjeXlOTC4xmoJCkPNrhEQoclDLvQuDzH8MqYTkXgNalHBnOffRDD8gle");
-                    request.Headers.Add("National-Code", NatCode);
-                    try
-                    {
-                        var response = await client.SendAsync(request);
-                        response.EnsureSuccessStatusCode();
-                        var vm = Utility.Utility.LoadCandidatesFromJsonFile(await response.Content.ReadAsStringAsync());
-                        var compositeModel = new CompositeScoringViewModel
-                        {
-                            OnlineList = vm, // لیستی که از API میاد
-                            ManualList = isEsfAdmin
-        ? db.Drivers.Where(d => d.BranchId == 2).ToList()
-        : db.Drivers.ToList()
-                        };
-                        TempData["CompositeModel"] = compositeModel;
-                        TempData.Keep("CompositeModel");
-                        //Offline
-                        //string path = @"C:\temp\response.json";
-                        //var vm = Utility.Utility.LoadCandidatesFromJsonFileOffline(path);
-                        return View(compositeModel);
-                    }
-                    catch (TaskCanceledException ex) when (!ex.CancellationToken.IsCancellationRequested)
-                    {
-                        TempData["Timeout"] = true;
-                        return RedirectToAction("Index"); // یا همون View قبلی
-                    }
-                    catch (Exception ex)
-                    {
-                        TempData["ErrorMessage"] = "خطا در فراخوانی سرویس";
-                        return RedirectToAction("Index");
-                    }
-
-
-                }
-                else
-                {
-                    var client = new HttpClient();
-                    var request = new HttpRequestMessage(HttpMethod.Get, apiUrl);
-                    request.Headers.Add("Authorization", "Bearer smeCiaZacpWifo5hkBd2tuspyDZ5oMmZUjVmKwdVGmMZtzMazNLIW3KeNsVpbkwssqEuBkxtPjeXlOTC4xmoJCkPNrhEQoclDLvQuDzH8MqYTkXgNalHBnOffRDD8gle");
-                    //request.Headers.Add("National-Code", NatCode);
-                    var response = await client.SendAsync(request);
-                    response.EnsureSuccessStatusCode();
-                    var vm = Utility.Utility.LoadCandidatesFromJsonFile(await response.Content.ReadAsStringAsync());
-                    var compositeModel = new CompositeScoringViewModel
-                    {
-                        OnlineList = vm, // لیستی که از API میاد
-                        ManualList = isEsfAdmin
-        ? db.Drivers.Where(d => d.BranchId == 2).ToList()
-        : db.Drivers.ToList()
-                    };
-                    TempData["CompositeModel"] = compositeModel;
-                    TempData.Keep("CompositeModel");
-
-                    //Offline
-                    //string path = @"C:\temp\response.json";
-                    //var vm = Utility.Utility.LoadCandidatesFromJsonFileOffline(path);
-                    return View(compositeModel);
-
-                }
-            }
-            else
-            {
+            if (!ModelState.IsValid)
                 return View();
+            var currentUser = User.Identity?.Name?.ToLower();
+            int branchId = 1; // مقدار پیش‌فرض
+
+            switch (currentUser)
+            {
+                case "admin":
+                    branchId = 1;
+                    break;
+                case "esfadmin":
+                    branchId = 2;
+                    break;
+                case "chabahar":
+                    branchId = 3;
+                    break;
+                default:
+                    branchId = 1; // اگر هیچکدوم نبود
+                    break;
+            }
+            string apiUrl = $"https://jobs.one-holding.ir/api/jobapplications/{branchId}";
+            var requestUrl = $"{apiUrl}?page={page}&per_page={perPage}";
+
+            var client = new HttpClient();
+            var request = new HttpRequestMessage(HttpMethod.Get, requestUrl);
+            request.Headers.Add("Authorization", "Bearer smeCiaZacpWifo5hkBd2tuspyDZ5oMmZUjVmKwdVGmMZtzMazNLIW3KeNsVpbkwssqEuBkxtPjeXlOTC4xmoJCkPNrhEQoclDLvQuDzH8MqYTkXgNalHBnOffRDD8gle");
+
+            // اضافه کردن هدرها
+            if (!string.IsNullOrEmpty(NatCode))
+                request.Headers.Add("National-Code", NatCode);
+
+            //request.Headers.Add("page", page.ToString());
+            //request.Headers.Add("per_page", perPage.ToString());
+
+            try
+            {
+                var response = await client.SendAsync(request);
+                response.EnsureSuccessStatusCode();
+                var json = await response.Content.ReadAsStringAsync();
+
+                var apiResponse = JsonConvert.DeserializeObject<ApiResponse>(json);
+
+                var onlineList = Utility.Utility.LoadCandidatesFromJsonFile(await response.Content.ReadAsStringAsync());
+
+                var manualQuery = db.Drivers.Where(d => d.BranchId == branchId);
+                var manualList = manualQuery.OrderBy(d => d.Id).Skip((page - 1) * perPage).Take(perPage).ToList();
+                var totalManual = manualQuery.Count();
+
+                var compositeModel = new CompositeScoringViewModel
+                {
+                    OnlineList = onlineList,
+                    ManualList = manualList,
+                    CurrentPage = page,
+                    PerPage = perPage,
+                    TotalOnlineItems = apiResponse.total, // اگر API تعداد کل items رو برگرداند بهتره آن مقدار استفاده شود
+                    TotalManualItems = totalManual
+                };
+
+                TempData["CompositeModel"] = compositeModel;
+                TempData.Keep("CompositeModel");
+
+                return View(compositeModel);
+            }
+            catch (TaskCanceledException ex) when (!ex.CancellationToken.IsCancellationRequested)
+            {
+                TempData["Timeout"] = true;
+                return RedirectToAction("Index");
+            }
+            catch
+            {
+                TempData["ErrorMessage"] = "خطا در فراخوانی سرویس";
+                return RedirectToAction("Index");
             }
         }
+
 
         public ActionResult About()
         {

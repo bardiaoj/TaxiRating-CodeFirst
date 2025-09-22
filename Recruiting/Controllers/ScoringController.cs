@@ -45,10 +45,23 @@ namespace Recruiting.Controllers
                     //	"AppearanceId", "BehaviorId", "NatCode", "DegreeId", };
                 }
                 // ✅ تشخیص esfAdmin و انتخاب URL مناسب
-                var isEsfAdmin = User.Identity.Name.Equals("esfAdmin", StringComparison.OrdinalIgnoreCase);
-                var apiUrl = isEsfAdmin
-                    ? "https://jobs.one-holding.ir/api/jobapplications/2"
-                    : "https://jobs.one-holding.ir/api/jobapplications/1";
+                var currentUser = User.Identity?.Name;
+                int branchId = 1; // مقدار پیش‌فرض
+
+                if (string.Equals(currentUser, "admin", StringComparison.OrdinalIgnoreCase))
+                {
+                    branchId = 1;
+                }
+                else if (string.Equals(currentUser, "esfadmin", StringComparison.OrdinalIgnoreCase))
+                {
+                    branchId = 2;
+                }
+                else if (string.Equals(currentUser, "chabahar", StringComparison.OrdinalIgnoreCase))
+                {
+                    branchId = 3;
+                }
+
+                var apiUrl = $"https://jobs.one-holding.ir/api/jobapplications/{branchId}";
 
                 var client = new HttpClient();
                 var request = new HttpRequestMessage(HttpMethod.Get, apiUrl);
@@ -143,7 +156,7 @@ namespace Recruiting.Controllers
                 model.TotalScore = model.AgePoint + model.EducationPoint + model.EnglishPoint + model.LicencePoint + model.HeightPoint + Convert.ToInt32(model.BmiPoint) +
                   model.WorkExpPoint + model.AppereancePoint + model.BehaviorPoint + model.AnsweringPoint;
                 ;
-                return RedirectToAction("FinalResult", new { id = SaveToDatabase(model), websiteId =model.CustId});
+                return RedirectToAction("FinalResult", new { id = SaveToDatabase(model), websiteId = model.CustId });
 
             }
 
@@ -272,7 +285,7 @@ namespace Recruiting.Controllers
                         FirstName = viewModel.FirstName,
                         LastName = viewModel.LastName,
                         GenderId = viewModel.GenderId,
-                        FatherName=viewModel.FathersName,
+                        FatherName = viewModel.FathersName,
                         MaritalId = viewModel.MaritalId,
                         MobileNo = viewModel.MobileNo,
                         NationalCode = viewModel.NatCode,
@@ -300,8 +313,9 @@ namespace Recruiting.Controllers
                         PhoneNo = viewModel.PhoneNo,
                         Age = viewModel.Age,
                         CreatedDate = DateTime.Now,
-                        BranchId = (User.Identity?.Name?.ToLower() == "esfadmin") ? 2 : 1,
-                        // ذخیره امتیازها
+                        BranchId = User.Identity?.Name?.ToLower() == "esfadmin" ? 2
+          : User.Identity?.Name?.ToLower() == "chabahar" ? 3
+          : 1,                        // ذخیره امتیازها
                         AgePoint = viewModel.AgePoint,
                         EducationPoint = viewModel.EducationPoint,
                         EnglishPoint = viewModel.EnglishPoint,

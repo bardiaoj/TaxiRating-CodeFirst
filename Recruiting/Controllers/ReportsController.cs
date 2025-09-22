@@ -85,6 +85,16 @@ public class ReportsController : Controller
     };
 
         ViewBag.Branches = branches;
+
+
+
+//        ViewBag.Branches = new List<SelectListItem>
+//{
+//    new SelectListItem { Value = "", Text = "کلیه شعب", Selected = branchId == 0 },
+//    new SelectListItem { Value = "1", Text = "کرج", Selected = branchId == 1 },
+//    new SelectListItem { Value = "2", Text = "اصفهان", Selected = branchId == 2 },
+//    new SelectListItem { Value = "3", Text = "چابهار", Selected = branchId == 3 }
+//};
         ViewBag.SelectedBranchId = branchId;
 
         var applicants = db.Drivers.ToList(); // دریافت داده‌ها از دیتابیس

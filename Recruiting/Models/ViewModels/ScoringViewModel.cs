@@ -203,6 +203,8 @@ namespace Recruiting.Models.ViewModels
         public string Status { get; set; }
         public string User { get; set; }
         public int Count { get; set; }
+        public int total { get; set; }
+
         public List<CandidateData> Data { get; set; }
     }
 
